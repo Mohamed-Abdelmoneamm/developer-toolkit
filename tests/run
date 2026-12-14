@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+cd "$tmp"
+check() {
+    local expected=$1 output=$2 actual=0
+    shift 2
+    "$@" >stdout 2>stderr || actual=$?
+    if [[ $actual != "$expected" || $(cat stdout) != "$output" ]]; then
+        printf 'Unexpected output or status %d from %s\n' "$actual" "$1" >&2
+        exit 1
+    fi
+}
+gap="$root/bin/env-gap"
+printf '# A=skip\nexport HOST =example\r\nPORT=\nPORT=2\n' >.env.example
+printf 'HOST=$(touch should-never-run)\n' >.env
+check 1 'missing PORT' "$gap"
+[[ ! -e should-never-run && ! -s stderr ]]
+printf 'PORT=\n' >>.env
+check 0 '' "$gap"
+mv .env 'copy with spaces'
+check 0 '' "$gap" .env.example 'copy with spaces'
+check 2 '' "$gap"
+check 2 '' "$gap" .env.example
+: >empty
+check 0 '' "$gap" empty 'copy with spaces'
+check 1 $'missing HOST\nmissing PORT' "$gap" .env.example empty
+echo 'PASS env-gap'
