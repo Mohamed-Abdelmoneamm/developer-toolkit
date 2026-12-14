@@ -2,7 +2,7 @@
 
 | Symptom | First check | Follow-up |
 | --- | --- | --- |
-| A command works in one shell only | `command -v env-gap` | Reapply the PATH line from the [installation guide](../README.md) in the toolkit directory. |
+| A command works in one shell only | `command -v env-gap` | Reapply the PATH line from the [scripts guide](scripts.md) in the toolkit directory. |
 | A setting disappeared after pulling | `env-gap .env.example .env` | Ask for the missing development values through a private channel. Never copy production secrets into a fixture. |
 | A progress bar shows the wrong value | Inspect the JSON types and compare completed lessons with the total | Check the [course data validator](vue-typescript.md#check-rest-data-before-rendering) before rendering. |
 | Arabic and English text appear in the wrong order | Set the page direction and test a mixed-language title at 360px | Isolate each title with `<bdi>` and use logical alignment as in the [course card](vue-typescript.md). |
