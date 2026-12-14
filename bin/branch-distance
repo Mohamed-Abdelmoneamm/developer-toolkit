@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Count commits unique to each side using the local object database.
+set -eu
+usage() { echo 'Usage: branch-distance [BASE]'; }
+if [[ $# == 1 && $1 == --help ]]; then usage; exit 0; fi
+if [[ $# -gt 1 || ${1-} == -* ]]; then usage >&2; exit 2; fi
+if ! head=$(git rev-parse --verify --quiet 'HEAD^{commit}' 2>/dev/null); then
+    echo 'Run inside a Git repository with at least one commit.' >&2
+    exit 2
+fi
+base=${1-'@{upstream}'}
+if ! ref=$(git rev-parse --verify --quiet --end-of-options "$base^{commit}" 2>/dev/null); then
+    echo 'Cannot resolve the base. Supply a commit or branch such as origin/main.' >&2
+    exit 2
+fi
+if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+    echo 'Warning: shallow history may give incomplete counts.' >&2
+fi
+counts=$(git rev-list --left-right --count "$ref...$head") || exit 2
+read -r behind ahead <<<"$counts"
+printf 'ahead %s\nbehind %s\n' "$ahead" "$behind"
