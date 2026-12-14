@@ -1,6 +1,12 @@
 # Developer Toolkit
 
-Practice Git, run a small Vue dashboard, or check your project from the terminal.
+![Vue 3](https://img.shields.io/badge/Vue_3-184F44?style=flat&logo=vuedotjs&logoColor=4FC08D)
+![Nuxt 4](https://img.shields.io/badge/Nuxt_4-184F44?style=flat&logo=nuxt&logoColor=00DC82)
+![TypeScript](https://img.shields.io/badge/TypeScript-263447?style=flat&logo=typescript&logoColor=69AEFF)
+![Git](https://img.shields.io/badge/Git-263447?style=flat&logo=git&logoColor=FF8366)
+![Bash](https://img.shields.io/badge/Bash-263447?style=flat&logo=gnubash&logoColor=B3F6D2)
+
+I keep the commands I need more than once here, alongside a small Vue project where you can try them. Start with the course dashboard if you want to see how a bookmark button connects to a Pinia store.
 
 ## Get started
 
