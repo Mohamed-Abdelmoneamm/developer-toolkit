@@ -27,4 +27,11 @@ check 2 '' "$gap" .env.example
 : >empty
 check 0 '' "$gap" empty 'copy with spaces'
 check 1 $'missing HOST\nmissing PORT' "$gap" .env.example empty
-echo 'PASS env-gap'
+printf 'OLD_URL=masked\nOLD_URL=other\n' >.env
+check 0 '' "$gap" empty .env
+check 1 'extra OLD_URL' "$gap" --exact empty .env
+check 1 $'missing HOST\nmissing PORT\nextra OLD_URL' "$gap" --exact
+[[ ! -s stderr ]]
+check 0 '' "$gap" --exact .env.example 'copy with spaces'
+check 2 '' "$gap" --exact empty
+echo 'PASS env-gap (default and exact)'
