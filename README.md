@@ -1,8 +1,16 @@
 # Developer Toolkit
 
-Catch missing environment settings and compare Git branches from your terminal. Use the field guides to investigate a broken checkout, an unreachable Compose service or a stale application cache.
+Build responsive dashboards with Vue 3, Nuxt and TypeScript. Use the command-line tools to compare Git branches and find missing environment settings.
 
-## Install and try it
+## Frontend guides
+
+Start with the [course dashboard walkthrough](docs/vue-typescript.md). It includes a small REST endpoint and the files you need to run the example locally.
+
+- Check incoming JSON before passing it to a typed Vue component.
+- Use Pinia to share bookmarks and Tailwind CSS to adapt the layout for mobile and Arabic right-to-left interfaces.
+- Follow the [Nuxt guide](docs/nuxt.md) to check server rendering, page metadata and repeated requests.
+
+## Install the command-line tools
 
 You need Git 2.31+, Bash 3.2+, awk and a Unix shell with `/dev/fd` (Linux or macOS). The tools run from the checkout. No package installation, daemon or network connection is needed after cloning.
 
@@ -51,8 +59,8 @@ In this example, two commits only exist on HEAD and one only on the base. The co
 | [tests/run](tests/run) | Local regression tests with disposable fixtures |
 | [Git](docs/git.md) | Inspect staged edits, recover work and compare branches |
 | [Docker](docs/docker.md) | Inspect Compose services and diagnose connection failures |
-| [Laravel](docs/laravel.md) | Check runtime configuration and queued work |
-| [Nuxt](docs/nuxt.md) | Separate server settings from browser settings and avoid duplicate fetches |
+| [Vue 3 and TypeScript](docs/vue-typescript.md) | Build a course dashboard with Pinia, REST data and Tailwind CSS |
+| [Nuxt](docs/nuxt.md) | Manage runtime settings, avoid duplicate requests and verify server-rendered metadata |
 | [Troubleshooting](docs/troubleshooting.md) | Follow a symptom to the next diagnostic command |
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. Released under the [MIT license](LICENSE).
