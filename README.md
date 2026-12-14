@@ -27,7 +27,9 @@ From an application directory run `env-gap` to compare `.env.example` with `.env
 # missing DB_HOST
 ```
 
-Exit code `0` means every expected name is present, `1` means a gap, and `2` indicates incorrect usage or an unreadable input. The script never evaluates assignments. It recognizes simple single-line `NAME=value` and `export NAME=value` entries, ignores comments and counts empty values as present. It cannot validate values or parse multiline dotenv syntax. Use only single-line inputs. Review key names before sharing output.
+To audit a renamed key, run `env-gap --exact .env.example .env`. It lists missing names first, then local-only names such as `extra OLD_URL` in file order. Treat extras as prompts to investigate. Some settings may intentionally be local.
+
+Exit code `0` means the comparison passed, `1` means a gap, and `2` indicates incorrect usage or an unreadable input. The script never evaluates assignments. It recognizes simple single-line `NAME=value` and `export NAME=value` entries, ignores comments and counts empty values as present. It cannot validate values or parse multiline dotenv syntax. Use only single-line inputs. Review key names before sharing output.
 
 ## Project map
 
