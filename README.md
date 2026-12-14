@@ -1,66 +1,49 @@
 # Developer Toolkit
 
-Build responsive dashboards with Vue 3, Nuxt and TypeScript. Use the command-line tools to compare Git branches and find missing environment settings.
+Practice Git, run a small Vue dashboard, or check your project from the terminal.
 
-## Frontend guides
+## Get started
 
-Start with the [course dashboard walkthrough](docs/vue-typescript.md). It includes a small REST endpoint and the files you need to run the example locally.
-
-- Check incoming JSON before passing it to a typed Vue component.
-- Use Pinia to share bookmarks and Tailwind CSS to adapt the layout for mobile and Arabic right-to-left interfaces.
-- Follow the [Nuxt guide](docs/nuxt.md) to check server rendering, page metadata and repeated requests.
-
-## Install the command-line tools
-
-You need Git 2.31+, Bash 3.2+, awk and a Unix shell with `/dev/fd` (Linux or macOS). The tools run from the checkout. No package installation, daemon or network connection is needed after cloning.
+If you already cloned the toolkit, open its folder. Otherwise, sign in with GitHub CLI and run these commands.
 
 ```bash
-git clone https://github.com/Mohamed-Abdelmoneamm/developer-toolkit.git
+gh repo clone Mohamed-Abdelmoneamm/developer-toolkit
 cd developer-toolkit
-./tests/run
-export PATH="$PWD/bin:$PATH"  # current shell only
 ```
 
-### Find missing environment keys
-
-From an application directory run `env-gap` to compare `.env.example` with `.env`, or give it two paths. Try this isolated example first.
+### Create a Git branch
 
 ```bash
-(
-  cd "$(mktemp -d)" || exit 2
-  printf 'APP_URL=\nDB_HOST=\n' > template
-  printf 'APP_URL=http://localhost\n' > local
-  env-gap template local
-)
-# missing DB_HOST
+git status       # Check for unfinished work
+git branch       # List branches. The star marks your current one
+git switch -c feature/course-title
 ```
 
-To audit a renamed key, run `env-gap --exact .env.example .env`. It lists missing names first, then local-only names such as `extra OLD_URL` in file order. Treat extras as prompts to investigate. Some settings may intentionally be local.
+A branch lets you make changes without changing `main`. Follow the [Git walkthrough](docs/git.md) to edit a course title, commit it, push the branch and open a pull request.
 
-Exit code `0` means the comparison passed, `1` means a gap, and `2` indicates incorrect usage or an unreadable input. The script never evaluates assignments. It recognizes simple single-line `NAME=value` and `export NAME=value` entries, ignores comments and counts empty values as present. It cannot validate values or parse multiline dotenv syntax. Use only single-line inputs. Review key names before sharing output.
+### Run the Vue dashboard
 
-### Compare two Git histories
-
-From a Git checkout, run `branch-distance` to compare HEAD with its configured upstream. For a feature branch targeting another base, name that base explicitly.
+From the toolkit folder, with Node.js 24 and npm installed, run
 
 ```bash
-branch-distance origin/main
-# ahead 2
-# behind 1
+cd examples/course-dashboard
+npm ci
+npm run dev
 ```
 
-In this example, two commits only exist on HEAD and one only on the base. The command uses local refs and leaves the worktree alone. Fetch separately to refresh remote refs. A shallow clone can give incomplete counts. Exit code `0` means the comparison succeeded, even when branches differ. Code `2` means the arguments, repository or refs were unusable.
+Open the address printed in your terminal. Click **Bookmark** and watch the count change. The [Vue guide](docs/vue-typescript.md) shows where to edit the cards and how Pinia shares the count.
 
-## Project map
+### What is `bin/`?
 
-| Location | What to use it for |
+[`bin/`](bin/) is a folder containing two small Bash scripts. Run these from the toolkit folder.
+
+| Command | What it does |
 | --- | --- |
-| [bin/](bin/) | Executable Bash utilities |
-| [tests/run](tests/run) | Local regression tests with disposable fixtures |
-| [Git](docs/git.md) | Inspect staged edits, recover work and compare branches |
-| [Docker](docs/docker.md) | Inspect Compose services and diagnose connection failures |
-| [Vue 3 and TypeScript](docs/vue-typescript.md) | Build a course dashboard with Pinia, REST data and Tailwind CSS |
-| [Nuxt](docs/nuxt.md) | Manage runtime settings, avoid duplicate requests and verify server-rendered metadata |
-| [Troubleshooting](docs/troubleshooting.md) | Follow a symptom to the next diagnostic command |
+| `./bin/branch-distance origin/main` | Counts commits ahead of and behind the latest copy of `origin/main` on your computer. |
+| `./bin/env-gap .env.example .env` | Lists missing setting names if you have both files. Values stay private. |
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. Released under the [MIT license](LICENSE).
+For a practice example with sample files, see [Using the scripts](docs/scripts.md).
+
+## More tips
+
+[Nuxt and SEO](docs/nuxt.md) · [Docker](docs/docker.md) · [Troubleshooting](docs/troubleshooting.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
